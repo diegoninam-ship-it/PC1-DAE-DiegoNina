@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Propiedades</h2>
+
+<a href="{% url 'crear_propiedad' %}" class="btn btn-primary mb-3">Nueva</a>
+
+<table class="table table-bordered">
+<tr>
+    <th>Dirección</th>
+    <th>Tipo</th>
+    <th>Precio</th>
+    <th>Propietario</th>
+</tr>
+
+{% for p in propiedades %}
+<tr>
+    <td>{{ p.direccion }}</td>
+    <td>{{ p.tipo }}</td>
+    <td>S/ {{ p.precio }}</td>
+    <td>{{ p.propietario.nombre }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
