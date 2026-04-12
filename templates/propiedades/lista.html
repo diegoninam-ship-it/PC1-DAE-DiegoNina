@@ -11,6 +11,7 @@
     <th>Tipo</th>
     <th>Precio</th>
     <th>Propietario</th>
+    <th>Acciones</th>
 </tr>
 
 {% for p in propiedades %}
@@ -19,6 +20,10 @@
     <td>{{ p.tipo }}</td>
     <td>S/ {{ p.precio }}</td>
     <td>{{ p.propietario.nombre }}</td>
+    <td>
+    <a href="{% url 'editar_propiedad' p.id %}" class="btn btn-warning btn-sm">Editar</a>
+    <a href="{% url 'eliminar_propiedad' p.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </td>
 </tr>
 {% endfor %}
 </table>
